@@ -1,0 +1,31 @@
+// ===============================
+// CAR DATABASE (AUTO UPDATED)
+// ===============================
+
+let cars = JSON.parse(localStorage.getItem("cars")) || [];
+
+// Save cars
+function saveCars() {
+  localStorage.setItem("cars", JSON.stringify(cars));
+}
+
+// Add car (ADMIN ONLY)
+function addCar(name, price, image, description) {
+  cars.push({
+    id: Date.now(),
+    name,
+    price,
+    image,
+    description
+  });
+
+  saveCars();
+  renderCars();
+}
+
+// Delete car
+function deleteCar(id) {
+  cars = cars.filter(car => car.id !== id);
+  saveCars();
+  renderCars();
+}
